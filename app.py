@@ -120,9 +120,6 @@ def sub():
 
 # @app.route('/calculateScore', methods=['POST'])
 # def calculate_score():
-    if model is None:
-        return jsonify({"error": "AI features are not configured."}), 503
-
 #     spending = request.form.get('spending')
 #     savings = request.form.get('savings')
 #     debt = request.form.get('debt')
@@ -138,6 +135,9 @@ def sub():
 #     return jsonify({"score": score})
 @app.route('/calculateScore', methods=['POST'])
 def calculate_score():
+    if model is None:
+        return jsonify({"error": "AI features are not configured."}), 503
+
     spending = request.form.get('spending')
     savings = request.form.get('savings')
     debt = request.form.get('debt')
