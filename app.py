@@ -6,11 +6,13 @@ import os
 
 app = Flask(__name__)
 CORS(app)
-genai.configure(api_key="AIzaSyAFzVK4fpeQgILVWHeWt2a08fpRfvFF0fI") 
+gemini_api_key = os.environ.get("GEMINI_API_KEY")
+if gemini_api_key:
+    genai.configure(api_key=gemini_api_key)
 
 # model = genai.GenerativeModel("models/gemini-1.5-pro-latest")
 # model = genai.GenerativeModel("models/gemini-1.5-pro")  
-model = genai.GenerativeModel("models/gemini-2.0-flash-thinking-exp-01-21")  
+model = genai.GenerativeModel("models/gemini-2.0-flash-thinking-exp-01-21") if gemini_api_key else None
 
 # def calculate_financial_score(spending, savings, debt, investments):
 #     prompt = (
@@ -118,6 +120,9 @@ def sub():
 
 # @app.route('/calculateScore', methods=['POST'])
 # def calculate_score():
+    if model is None:
+        return jsonify({"error": "AI features are not configured."}), 503
+
 #     spending = request.form.get('spending')
 #     savings = request.form.get('savings')
 #     debt = request.form.get('debt')
@@ -149,6 +154,9 @@ def calculate_score():
 
 @app.route('/analyzeSubscriptions', methods=['POST'])
 def analyze_subscriptions():
+    if model is None:
+        return jsonify({"error": "AI features are not configured."}), 503
+
     data = request.json
     subscriptions = data.get('subscriptions', [])
 
